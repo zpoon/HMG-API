@@ -197,19 +197,20 @@ public final class Hub {
     }
 
     /**
-     * The 12V charge %, from the first of three sources that has one, in the order the car's
-     * own telematics service uses for Vehicle.Electronics.Battery.Level (HKMC_TAppService,
-     * Ioniq 5 260903 and Creta Electric India 260430 alike): body control's own value
-     * (getBatSoc_M), then the body bus Batt_SoC (getSocStatus), then the 12V sensor
-     * (getBatSoc). 0 and -1 are "no value" there, and here: a car that's awake isn't on a 0%
-     * 12V. Some cars fill only some of them (a Creta EV answers 0 from the sensor every time).
-     * Returns { percent, source } or null.
+     * The 12V charge %, from the first of three sources that has one: the 12V sensor
+     * (getBatSoc, what battery12v.soc always read, so cars that have it read the same as
+     * before), then body control's own value (getBatSoc_M), then the body bus Batt_SoC
+     * (getSocStatus). The car's telematics service fills Vehicle.Electronics.Battery.Level
+     * from the same three (HKMC_TAppService, Ioniq 5 260903 and Creta Electric India 260430
+     * alike; it asks body control first), with 0 and -1 as "no value": here too, a car that's
+     * awake isn't on a 0% 12V. Some cars fill only some of them (a Creta EV answers 0 from the
+     * sensor every time). Returns { percent, source } or null.
      */
     static String[] battery12v() {
         String[][] order = {
+            { "sensor", "framework.hscan_service.battery_12v_soc" },
             { "bcm", "framework.bcm_service.bat_soc_m" },
             { "bcm_status", "framework.bcm_service.soc_status" },
-            { "sensor", "framework.hscan_service.battery_12v_soc" },
         };
         for (String[] o : order) {
             int v;
