@@ -42,7 +42,8 @@ public final class Vehicle {
         add(m, "steering.angle", "degrees", 100, "steering wheel angle, left negative");
         add(m, "pedal.accel", "raw", 100, "accelerator pedal");
         add(m, "brake.pressure", "raw", 100, "brake cylinder pressure");
-        add(m, "battery12v.soc", "%", 30000, "12V battery state of charge");
+        add(m, "battery12v.soc", "%", 30000, "12V battery state of charge (body control's, else the body bus's, else the 12V sensor's; 0 is no value)");
+        add(m, "battery12v.source", "name", 30000, "where battery12v.soc came from: bcm, bcm_status or sensor");
         add(m, "hv.soc", "%", 5000, "high-voltage battery state of charge, as shown (0.5 steps)");
         add(m, "hv.health", "raw", 60000, "high-voltage battery health index");
         add(m, "hv.ready", "raw", 1000, "EV ready");

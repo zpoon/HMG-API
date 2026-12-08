@@ -62,6 +62,12 @@
     "ret": "int",
     "static": false
   },
+  "framework.bcm_service.bat_soc_m": {
+    "method": "getBatSoc_M",
+    "params": [],
+    "ret": "int",
+    "static": false
+  },
   "framework.bcm_service.charge_door": {
     "method": "requestChargeLockDoor",
     "params": [
@@ -111,6 +117,12 @@
   },
   "framework.bcm_service.rr_seat_heat_state": {
     "method": "getRRSeatHeatState",
+    "params": [],
+    "ret": "int",
+    "static": false
+  },
+  "framework.bcm_service.soc_status": {
+    "method": "getSocStatus",
     "params": [],
     "ret": "int",
     "static": false

@@ -157,7 +157,8 @@ public final class Hub {
         }
         if ("pedal.accel".equals(name)) return dec((Float) call(hscan(), "framework.hscan_service.accel_pedal"));
         if ("brake.pressure".equals(name)) return dec((Float) call(hscan(), "framework.hscan_service.brake_pressure"));
-        if ("battery12v.soc".equals(name)) return valid(num(call(hscan(), "framework.hscan_service.battery_12v_soc")), 0, 100);
+        if ("battery12v.soc".equals(name)) { String[] b = battery12v(); return b == null ? null : b[0]; }
+        if ("battery12v.source".equals(name)) { String[] b = battery12v(); return b == null ? null : b[1]; }
         if ("hv.health".equals(name)) return valid(num(call(hscan(), "framework.hscan_service.hv_health")), 0, 255);
         if ("charging".equals(name)) return String.valueOf(num(call(hscan(), "framework.hscan_service.charging_status")));
         if ("hv.soc".equals(name)) {
@@ -191,6 +192,33 @@ public final class Hub {
         if ("odometer".equals(name)) {
             int tenths = hev("framework.hev_flag.odometer");
             return tenths < 0 ? null : dec(tenths / 10f);
+        }
+        return null;
+    }
+
+    /**
+     * The 12V charge %, from the first of three sources that has one, in the order the car's
+     * own telematics service uses for Vehicle.Electronics.Battery.Level (HKMC_TAppService,
+     * Ioniq 5 260903 and Creta Electric India 260430 alike): body control's own value
+     * (getBatSoc_M), then the body bus Batt_SoC (getSocStatus), then the 12V sensor
+     * (getBatSoc). 0 and -1 are "no value" there, and here: a car that's awake isn't on a 0%
+     * 12V. Some cars fill only some of them (a Creta EV answers 0 from the sensor every time).
+     * Returns { percent, source } or null.
+     */
+    static String[] battery12v() {
+        String[][] order = {
+            { "bcm", "framework.bcm_service.bat_soc_m" },
+            { "bcm_status", "framework.bcm_service.soc_status" },
+            { "sensor", "framework.hscan_service.battery_12v_soc" },
+        };
+        for (String[] o : order) {
+            int v;
+            try {
+                v = num(call("sensor".equals(o[0]) ? hscan() : bcm(), o[1]));
+            } catch (Throwable t) {
+                continue;   // a source this car or map doesn't have
+            }
+            if (v >= 1 && v <= 100) return new String[] { String.valueOf(v), o[0] };
         }
         return null;
     }

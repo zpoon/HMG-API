@@ -84,7 +84,8 @@ the HMG-API app, and hooks see new values at once.
 | `driving.restricted` | 0/1 | driving restriction (what stock video apps follow) |
 | `steering.angle` | degrees, left negative | telematics CAN service (`getSasAngleVal`) |
 | `pedal.accel`, `brake.pressure` | raw | telematics CAN service |
-| `battery12v.soc` | % | telematics CAN service (`getBatSoc`) |
+| `battery12v.soc` | % | the first of: body control (`getBatSoc_M`), the body bus `Batt_SoC` (`getSocStatus`), the telematics CAN service's 12V sensor (`getBatSoc`): the order the car's own telematics uses. 0 counts as no value |
+| `battery12v.source` | name | which of those it came from: `bcm`, `bcm_status`, `sensor` |
 | `hv.soc` | %, 0.5 steps | HEV service, `DISPLAY_SOC` |
 | `hv.health`, `hv.ready`, `hv.conditioning`, `charging` | raw | telematics CAN / HEV service |
 | `odometer` | km | HEV service, `ODOMETER` |

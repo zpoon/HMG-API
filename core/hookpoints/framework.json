@@ -1788,6 +1788,28 @@
       "about": "HMG-API's MICOM watch extends it (compiled against core/runtime/stubs)"
     },
     {
+      "id": "framework.bcm_service.bat_soc_m",
+      "kind": "method",
+      "of": "framework.bcm_service",
+      "find": {
+        "name": "getBatSoc_M",
+        "params": [],
+        "ret": "int"
+      },
+      "about": "12V charge % from the body control module's own message (RES_C_BAT_SOC_M); -1 for none (255). The car's telematics service reads it first for Vehicle.Electronics.Battery.Level"
+    },
+    {
+      "id": "framework.bcm_service.soc_status",
+      "kind": "method",
+      "of": "framework.bcm_service",
+      "find": {
+        "name": "getSocStatus",
+        "params": [],
+        "ret": "int"
+      },
+      "about": "12V charge % from the body bus Batt_SoC signal (RES_Batt_SoC); -1 for none (255). The telematics service's second choice for the 12V level"
+    },
+    {
       "id": "framework.bcm_service.drv_seat_heat_state",
       "kind": "method",
       "of": "framework.bcm_service",
